@@ -2,7 +2,7 @@
 layout: post
 title: "Mengenal Swarm: Cara Kerja Tim Agen AI Paralel di Google Antigravity"
 description: "Mengulas tuntas fitur Swarm (/swarm) di Google Antigravity yang membagi tugas besar ke beberapa agen pekerja paralel di satu papan pesan bersama, lengkap dengan perbandingan mendalam terhadap Orchestrator, diagram, dan studi kasus nyata."
-date: 2026-12-25 00:05:00 +0700
+date: 2026-12-25 00:01:00 +0700
 image: /assets/og-default.jpg
 tags:
   - AI
