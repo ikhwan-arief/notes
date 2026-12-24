@@ -7,6 +7,9 @@ lang: id
 author:
   name: "Ikhwan Arief"
 
+# Google Analytics 4 (isi dengan Measurement ID Anda, misalnya: G-XXXXXXXXXX)
+google_analytics: ""
+
 permalink: /:year/:month/:day/:title/
 
 markdown: kramdown
