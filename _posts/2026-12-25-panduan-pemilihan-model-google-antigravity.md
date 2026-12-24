@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Panduan Pemilihan Model di Google Antigravity"
+title: "Pemilihan Model di Google Antigravity"
 description: "Mengenal lima pilihan model di Google Antigravity—Gemini Neon, Carbon, Helium, Hydrogen, dan Orchestrator—lengkap dengan pohon keputusan, level berpikir (thinking level), dan skenario penggunaan sehari-hari."
 date: 2026-12-25 00:20:00 +0700
 image: /assets/og-default.jpg
