@@ -2,40 +2,84 @@
 layout: default
 title: "Beranda"
 ---
-<section class="intro-grid">
-  <div class="intro-main">
-    <h1>{{ site.title }}</h1>
-    <p>
-      Catatan ringkas seputar kecerdasan buatan, pemrograman, otomasi, dan alur kerja sehari-hari. Ditulis sederhana agar mudah diikuti siapa saja.
-    </p>
+<section class="hero-wrap">
+  <div class="hero-photo-box">
+    <div class="hero-photo-bg"></div>
+    <img class="hero-photo-img" src="{{ '/assets/hero-notes.png' | relative_url }}" alt="Ilustrasi meja catatan dan buku kerja Marginalia" />
   </div>
-  <aside class="intro-aside">
-    <strong>{{ site.author.name }}</strong>
-    <div>{{ site.description }}</div>
-  </aside>
+  <div class="hero-info">
+    <h1>{{ site.title }}</h1>
+    <p class="hero-role">{{ site.description }}</p>
+    <div class="hero-details">
+      <p>Penulis: {{ site.author.name }}</p>
+      <p>Fokus: Kecerdasan Buatan, Pemrograman &amp; Otomasi</p>
+      <p>Format: Catatan ringkas, diagram alur &amp; studi kasus</p>
+      <p>Repositori: github.com/ikhwan-arief/notes</p>
+    </div>
+  </div>
 </section>
 
-<section>
-  <p class="section-label">Daftar Catatan ({{ site.posts | size }})</p>
-  <ul class="post-list">
+<section class="bio-banner" id="about">
+  <div class="bio-inner">
+    <h2>Tentang Marginalia</h2>
+    <p>
+      Marginalia adalah ruang catatan terbuka yang merangkum konsep teknologi, cara kerja alat bantu AI, pemrograman, dan otomasi tugas sehari-hari dengan bahasa yang jernih dan mudah diikuti siapa saja. Setiap tulisan dirancang ringkas, disertai diagram alur berlatar bersih serta contoh penerapan nyata.
+    </p>
+    <a class="btn-outline-white" href="#notes">Jelajahi Catatan</a>
+  </div>
+</section>
+
+{% assign latest_post = site.posts.first %}
+{% if latest_post %}
+<section class="latest-block">
+  <div class="latest-inner">
+    <svg class="latest-arc" width="24" height="14" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M2 12C2 6.477 6.477 2 12 2C17.523 2 22 6.477 22 12" stroke="#0d2a5c" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>
+    <h2>Catatan Terbaru</h2>
+    <p class="latest-post-title">{{ latest_post.title }}</p>
+    {% if latest_post.description %}
+    <p class="latest-post-desc">{{ latest_post.description }}</p>
+    {% endif %}
+    <div class="btn-row">
+      <a class="btn-outline-navy" href="{{ latest_post.url | relative_url }}">Baca Artikel</a>
+      <a class="btn-solid-navy" href="#notes">Lihat Semua</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="blog-grid-section" id="notes">
+  <h2 class="blog-grid-heading">Dari Catatan</h2>
+  <div class="cards-grid">
     {% for post in site.posts %}
-    {% assign words = post.content | number_of_words %}
-    {% assign mins = words | divided_by: 180 %}
-    {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
-    <li class="post-item">
-      <div class="post-item-meta">
-        {{ post.date | date: "%d %B %Y" }} &middot; {{ mins }} menit baca
+    <a class="note-card" href="{{ post.url | relative_url }}">
+      <div class="note-card-thumb">
+        <span>{% if post.tags.first %}{{ post.tags.first }}{% else %}Notes{% endif %}</span>
       </div>
-      <h2 class="post-item-title">
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </h2>
-      {% if post.description %}
-      <p class="post-item-desc">{{ post.description }}</p>
-      {% endif %}
-      {% if post.tags and post.tags.size > 0 %}
-      <div class="post-item-tags">{{ post.tags | join: " · " }}</div>
-      {% endif %}
-    </li>
+      <div class="note-card-body">
+        <h3 class="note-card-title">{{ post.title }}</h3>
+        {% if post.description %}
+        <p class="note-card-excerpt">{{ post.description | truncate: 110 }}</p>
+        {% endif %}
+        <div class="note-card-meta">{{ post.date | date: "%d %b %Y" }}</div>
+      </div>
+    </a>
     {% endfor %}
-  </ul>
+  </div>
+</section>
+
+<section class="home-footer-band">
+  <div>
+    <h3>{{ site.title }}</h3>
+    <p>{{ site.author.name }}</p>
+    <p>{{ site.description }}</p>
+    <p>Seluruh catatan dipublikasikan secara terbuka melalui GitHub Pages.</p>
+  </div>
+  <div class="footer-links-col">
+    <h3>Tautan</h3>
+    <a href="https://github.com/ikhwan-arief/notes" target="_blank" rel="noopener">Repositori GitHub &rarr;</a>
+    <a href="{{ '/feed.xml' | relative_url }}">Langganan RSS Feed &rarr;</a>
+    <a href="https://github.com/ikhwan-arief/notes/issues" target="_blank" rel="noopener">Diskusi &amp; Masukan (GitHub Issues) &rarr;</a>
+  </div>
 </section>

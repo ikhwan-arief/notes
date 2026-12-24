@@ -5,18 +5,55 @@ layout: default
 {% assign mins = words | divided_by: 180 %}
 {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
 
-<article class="note">
-  <header>
-    <h1>{{ page.title }}</h1>
-    <div class="post-meta">
-      {{ page.date | date: "%d %B %Y" }} &middot; {{ mins }} menit baca{% if page.tags and page.tags.size > 0 %} &middot; {{ page.tags | join: ", " }}{% endif %}
-    </div>
-  </header>
-
-  {{ content }}
-
-  <div class="post-back-nav">
-    <a href="{{ '/' | relative_url }}">&larr; Kembali ke daftar catatan</a>
-    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Ke atas &uarr;</a>
+<div class="post-page-container">
+  <div class="post-topbar">
+    <a href="{{ '/' | relative_url }}">&larr; All Posts</a>
+    <span>{{ page.tags | join: " · " }}</span>
   </div>
-</article>
+
+  <article class="post-box">
+    <div class="post-author-row">
+      <span class="author-avatar">IA</span>
+      <span>{% if page.author %}{{ page.author }}{% elsif site.author.name %}{{ site.author.name }}{% endif %} &middot; {{ page.date | date: "%d %b %Y" }} &middot; {{ mins }} min read</span>
+    </div>
+
+    <h1>{{ page.title }}</h1>
+
+    {{ content }}
+
+    <div class="post-share-bar">
+      <div class="share-icons">
+        <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener" title="Bagikan ke Facebook">Facebook</a>
+        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener" title="Bagikan ke LinkedIn">LinkedIn</a>
+        <a class="share-btn" href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}" target="_blank" rel="noopener" title="Bagikan ke X">X</a>
+        <button class="share-btn" type="button" id="copyLinkBtn" onclick="navigator.clipboard.writeText(window.location.href).then(()=>{this.textContent='Tersalin ✓';setTimeout(()=>{this.textContent='Salin Tautan'},1800)})">Salin Tautan</button>
+      </div>
+      {% if page.tags and page.tags.size > 0 %}
+      <div class="share-tags">{{ page.tags | join: " · " }}</div>
+      {% endif %}
+    </div>
+  </article>
+
+  <section class="recent-posts-wrap">
+    <div class="recent-posts-header">
+      <h2>Recent Posts</h2>
+      <a href="{{ '/#notes' | relative_url }}">See All</a>
+    </div>
+    <div class="cards-grid">
+      {% for post in site.posts limit:3 %}
+      <a class="note-card" href="{{ post.url | relative_url }}">
+        <div class="note-card-thumb">
+          <span>{% if post.tags.first %}{{ post.tags.first }}{% else %}Notes{% endif %}</span>
+        </div>
+        <div class="note-card-body">
+          <h3 class="note-card-title">{{ post.title }}</h3>
+          {% if post.description %}
+          <p class="note-card-excerpt">{{ post.description | truncate: 95 }}</p>
+          {% endif %}
+          <div class="note-card-meta">{{ post.date | date: "%d %b %Y" }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
