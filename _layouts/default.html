@@ -711,6 +711,35 @@
       background-color: #ffffff;
     }
 
+    .cc-license {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cc-license a {
+      color: var(--navy);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+    }
+
+    .cc-license a:hover {
+      text-decoration: underline;
+    }
+
+    .cc-icon {
+      width: 16px;
+      height: 16px;
+      vertical-align: text-bottom;
+      flex-shrink: 0;
+    }
+
     @media (max-width: 780px) {
       .hero-wrap {
         grid-template-columns: 1fr;
@@ -765,7 +794,22 @@
   </main>
 
   <footer class="site-copyright">
-    &copy; {{ 'now' | date: "%Y" }} {{ site.title }} &mdash; {{ site.author.name }}. Published via GitHub Pages.
+    <div>&copy; {{ 'now' | date: "%Y" }} {{ site.title }} &mdash; {{ site.author.name }}. Published via GitHub Pages.</div>
+    <div class="cc-license">
+      <span>Content is licensed under</span>
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener noreferrer" title="Creative Commons Attribution 4.0 International License">
+        <svg class="cc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M10.7 10.1a2.3 2.3 0 1 0 0 3.8M16.2 10.1a2.3 2.3 0 1 0 0 3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="cc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="7.6" r="1.6" fill="currentColor"/>
+          <path d="M9.2 11.2c0-.6.5-1 1.1-1h3.4c.6 0 1.1.4 1.1 1v3.3h-1.2v4h-3.2v-4H9.2v-3.3z" fill="currentColor"/>
+        </svg>
+        <span>CC BY 4.0</span>
+      </a>
+    </div>
   </footer>
 
   <script type="module">
