@@ -3,6 +3,7 @@ layout: post
 title: "Mengenal Orchestrator: Cara Kerja Dua Model AI dalam Satu Giliran"
 description: "Mengulas cara kerja fitur Orchestrator di Google Antigravity yang menggabungkan model perencana (Planner) dan model pelaksana (Executor) dalam satu giliran kerja, lengkap dengan diagram dan studi kasus nyata."
 date: 2026-12-24 20:30:00 +0700
+image: /assets/og-default.jpg
 tags:
   - AI
   - Google Antigravity

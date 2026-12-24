@@ -19,5 +19,12 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
 
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og-default.jpg
+
 exclude:
   - README.md
+  - AGENTS.md
