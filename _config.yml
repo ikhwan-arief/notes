@@ -3,6 +3,7 @@ description: "Notes on AI, Code & Everyday Workflows"
 url: "https://ikhwan-arief.github.io"
 baseurl: "/notes"
 lang: id
+timezone: Asia/Jakarta
 
 author:
   name: "Ikhwan Arief"
