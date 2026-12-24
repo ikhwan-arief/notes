@@ -1,0 +1,24 @@
+---
+layout: default
+title: "Beranda"
+---
+<section>
+  <h1>Catatan &amp; Panduan</h1>
+  <p style="color: var(--muted);">
+    Kumpulan catatan praktis seputar kecerdasan buatan (AI), pemrograman, otomasi, dan alur kerja sehari-hari.
+  </p>
+
+  <ul class="post-list">
+    {% for post in site.posts %}
+    <li class="post-item">
+      <div class="post-item-date">{{ post.date | date: "%d %B %Y" }}</div>
+      <h2 class="post-item-title" style="border: none; padding: 0; margin: 0 0 8px;">
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </h2>
+      {% if post.description %}
+      <p class="post-item-desc">{{ post.description }}</p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
