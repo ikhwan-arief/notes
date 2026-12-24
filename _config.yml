@@ -8,7 +8,7 @@ author:
   name: "Ikhwan Arief"
 
 # Google Analytics 4 (isi dengan Measurement ID Anda, misalnya: G-XXXXXXXXXX)
-google_analytics: ""
+google_analytics: "G-5682X05QLD"
 
 permalink: /:year/:month/:day/:title/
 
