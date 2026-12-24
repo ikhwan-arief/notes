@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Panduan Lengkap Pemilihan Model di Google Antigravity"
+title: "Panduan Pemilihan Model di Google Antigravity"
 description: "Mengenal lima pilihan model di Google Antigravity—Gemini Neon, Carbon, Helium, Hydrogen, dan Orchestrator—lengkap dengan pohon keputusan, level berpikir (thinking level), dan skenario penggunaan sehari-hari."
 date: 2026-12-25 00:20:00 +0700
 image: /assets/og-default.jpg
@@ -10,7 +10,6 @@ tags:
   - Gemini
   - Productivity
 ---
-
 *Memilih model AI yang tepat bukan soal selalu memakai model terbesar, melainkan menyesuaikan kedalaman penalaran, kecepatan respons, dan efisiensi kuota dengan jenis pekerjaan yang sedang dihadapi.*
 
 ---
@@ -52,6 +51,7 @@ flowchart TD
 ```
 
 > **Aturan praktis jika masih ragu:**
+>
 > - **Pekerjaan proyek harian (banyak berkas/langkah):** Mulai dari **Orchestrator (`Gemini Neon High`)**.
 > - **Tanya jawab cepat, ringkasan, atau sunting ringan:** Mulai dari **Gemini Helium** atau **Gemini Hydrogen**.
 > - **Masalah sangat pelik yang butuh satu otak penuh dari awal sampai akhir:** Naik ke **Gemini Neon (`High` / `Extra`)** atau **Gemini Carbon (`High`)**.
@@ -89,6 +89,7 @@ sequenceDiagram
 ## 3. Penjelasan Lengkap Setiap Model
 
 ### 1. Gemini Neon (`New`) — *Flagship Reasoning Model Utama*
+
 - **Thinking Level:** `Low`, `Medium`, `High` *(bawaan)*, dan `Extra` (`xhigh`).
 - **Context Window:** Hingga **512K token**.
 - **Karakteristik:** Model penalaran (*reasoning*) unggulan terbaru Google DeepMind di Antigravity. Paling kuat dalam memahami konteks luas, menyusun arsitektur, menganalisis dokumen atau kode kompleks, serta menjaga konsistensi logika lintas banyak langkah.
@@ -102,6 +103,7 @@ sequenceDiagram
 ---
 
 ### 2. Gemini Carbon — *Frontier Model Stabil untuk Tugas Panjang & Teliti*
+
 - **Thinking Level:** `Low`, `Medium` *(bawaan)*, dan `High`.
 - **Karakteristik:** Model *frontier* kelas berat yang sangat kuat untuk alur kerja multi-langkah yang panjang dan menuntut ketelitian tinggi. Cenderung lebih lambat dibandingkan Helium atau Hydrogen, tetapi sangat solid ketika kesalahan di tengah jalan dapat memakan banyak waktu perbaikan.
 - **Kapan tepat dipakai:**
@@ -113,6 +115,7 @@ sequenceDiagram
 ---
 
 ### 3. Gemini Helium (`New`) — *Eksekutor Cepat & Efisien Generasi Baru*
+
 - **Thinking Level:** `Low`, `Medium`, `High` *(bawaan)*, dan `Extra` (`xhigh`).
 - **Context Window:** Hingga **512K token**.
 - **Karakteristik:** Model cepat berefisiensi tinggi dari Google yang dirancang khusus untuk **eksekusi terfokus**, alur kerja pemrograman berfrekuensi tinggi, dan tugas **subagent paralel**. Helium juga menjadi **Executor bawaan** di dalam *Orchestrator*.
@@ -126,6 +129,7 @@ sequenceDiagram
 ---
 
 ### 4. Gemini Hydrogen — *Model Ringan, Paling Cepat & Hemat Kuota*
+
 - **Thinking Level:** `Low`, `Medium` *(bawaan)*, `High`, dan `Extra` (`xhigh`).
 - **Karakteristik:** Model paling ringan dan ekonomis di jajaran Gemini 4. Sangat responsif dan hemat kuota, cocok untuk pekerjaan berulang atau tugas sederhana yang tidak memerlukan fase perencanaan terpisah.
 - **Kapan tepat dipakai:**
@@ -138,6 +142,7 @@ sequenceDiagram
 ---
 
 ### 5. Orchestrator (`New`, bawaan: `Gemini Neon High` + `Gemini Helium`) — *Mode Kerja Harian Terbaik*
+
 - **Pengaturan:** Bawaan *Planner* dan *Executor* dapat diatur di **Settings > Models** (*Models & Usage*) **> Orchestrator Settings**, atau diubah sementara per percakapan dengan mengarahkan kursor ke **Orchestrator** di pemilih model.
 - **Kapan tepat dipakai (Rekomendasi Default):**
   - Sebagian besar pekerjaan pengembangan dan operasional sehari-hari: menambah fitur baru, memperbaiki bug lintas beberapa berkas, *refactoring* menengah–besar, maupun otomasi alur kerja.
@@ -150,24 +155,24 @@ sequenceDiagram
 
 ## 4. Panduan Memilih *Thinking Level* (`Low`, `Medium`, `High`, `Extra`)
 
-| Thinking Level | Kapan Dipakai |
-| :--- | :--- |
-| **`Low`** | Respons paling cepat dan paling hemat kuota. Cocok untuk sunting langsung, tanya jawab singkat, atau tugas dengan instruksi yang sudah sangat spesifik. |
-| **`Medium`** | Keseimbangan terbaik antara kecepatan dan ketelitian untuk tugas harian normal. |
-| **`High`** | Untuk tugas kompleks, analisis multi-langkah, *debugging*, atau saat akurasi jauh lebih penting daripada kecepatan. |
+| Thinking Level                                               | Kapan Dipakai                                                                                                                                                                 |
+| :----------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`Low`**                                            | Respons paling cepat dan paling hemat kuota. Cocok untuk sunting langsung, tanya jawab singkat, atau tugas dengan instruksi yang sudah sangat spesifik.                       |
+| **`Medium`**                                         | Keseimbangan terbaik antara kecepatan dan ketelitian untuk tugas harian normal.                                                                                               |
+| **`High`**                                           | Untuk tugas kompleks, analisis multi-langkah, *debugging*, atau saat akurasi jauh lebih penting daripada kecepatan.                                                         |
 | **`Extra` (`xhigh`)** *(Neon, Helium, Hydrogen)* | Hanya untuk masalah tersulit yang membutuhkan kedalaman penalaran maksimal (arsitektur rumit, pembuktian logika/algoritma, atau bug yang gagal dipecahkan di level `High`). |
 
 ---
 
 ## 5. Tabel Ringkas: Keperluan → Rekomendasi Model
 
-| Keperluan | Rekomendasi Model | Thinking Level |
-| :--- | :--- | :--- |
-| Tanya jawab cepat, format teks/HTML, perintah berkas sederhana | **Gemini Hydrogen** | `Low` / `Medium` |
-| Sunting kode terarah, tulis *unit test*, skrip cepat, perbarui dokumentasi | **Gemini Helium** | `Medium` / `High` |
-| Pekerjaan proyek harian multi-berkas (fitur, *bug fix*, *refactor*, otomasi) | **Orchestrator** *(Neon + Helium)* | Bawaan (`High`) |
-| Desain arsitektur dari nol, audit dokumen panjang, analisis kompleks | **Gemini Neon** | `High` / `Extra` |
-| Migrasi besar berisiko tinggi / pembanding *frontier* kedua | **Gemini Carbon** | `High` |
+| Keperluan                                                                        | Rekomendasi Model                          | Thinking Level        |
+| :------------------------------------------------------------------------------- | :----------------------------------------- | :-------------------- |
+| Tanya jawab cepat, format teks/HTML, perintah berkas sederhana                   | **Gemini Hydrogen**                  | `Low` / `Medium`  |
+| Sunting kode terarah, tulis *unit test*, skrip cepat, perbarui dokumentasi     | **Gemini Helium**                    | `Medium` / `High` |
+| Pekerjaan proyek harian multi-berkas (fitur, *bug fix*, *refactor*, otomasi) | **Orchestrator** *(Neon + Helium)* | Bawaan (`High`)     |
+| Desain arsitektur dari nol, audit dokumen panjang, analisis kompleks             | **Gemini Neon**                      | `High` / `Extra`  |
+| Migrasi besar berisiko tinggi / pembanding *frontier* kedua                    | **Gemini Carbon**                    | `High`              |
 
 ---
 
