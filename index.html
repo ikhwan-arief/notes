@@ -2,22 +2,41 @@
 layout: default
 title: "Beranda"
 ---
-<section>
-  <h1>Catatan &amp; Panduan</h1>
-  <p style="color: var(--muted);">
-    Kumpulan catatan praktis seputar kecerdasan buatan (AI), pemrograman, otomasi, dan alur kerja sehari-hari.
+<section class="hero-card">
+  <span class="hero-eyebrow">Digital Garden &amp; Field Notes</span>
+  <h1>{{ site.title }}</h1>
+  <p>
+    Kumpulan catatan ringkas, panduan praktis, dan eksplorasi seputar kecerdasan buatan (AI), pemrograman, otomasi, serta alur kerja sehari-hari.
   </p>
+</section>
 
+<section>
+  <h2 class="section-heading">Tulisan Terbaru ({{ site.posts | size }})</h2>
   <ul class="post-list">
     {% for post in site.posts %}
-    <li class="post-item">
-      <div class="post-item-date">{{ post.date | date: "%d %B %Y" }}</div>
-      <h2 class="post-item-title" style="border: none; padding: 0; margin: 0 0 8px;">
+    {% assign words = post.content | number_of_words %}
+    {% assign mins = words | divided_by: 180 %}
+    {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+    <li class="post-card">
+      <div class="post-card-meta">
+        <span>{{ post.date | date: "%d %B %Y" }}</span>
+        <span>&middot;</span>
+        <span>{{ mins }} menit baca</span>
+      </div>
+      <h3 class="post-card-title">
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </h2>
+      </h3>
       {% if post.description %}
-      <p class="post-item-desc">{{ post.description }}</p>
+      <p class="post-card-desc">{{ post.description }}</p>
       {% endif %}
+      <div class="post-card-footer">
+        <div class="tag-list" style="margin-bottom: 0;">
+          {% for tag in post.tags %}
+          <span class="tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        <a class="read-more" href="{{ post.url | relative_url }}">Baca selengkapnya &rarr;</a>
+      </div>
     </li>
     {% endfor %}
   </ul>

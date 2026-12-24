@@ -1,7 +1,11 @@
 ---
 layout: default
 ---
-<article>
+{% assign words = content | number_of_words %}
+{% assign mins = words | divided_by: 180 %}
+{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+
+<article class="paper">
   <header>
     {% if page.tags and page.tags.size > 0 %}
     <div class="tag-list">
@@ -12,9 +16,18 @@ layout: default
     {% endif %}
     <h1>{{ page.title }}</h1>
     <div class="post-meta">
-      {{ page.date | date: "%d %B %Y" }}{% if page.author %} &middot; {{ page.author }}{% elsif site.author.name %} &middot; {{ site.author.name }}{% endif %}
+      <span>{{ page.date | date: "%d %B %Y" }}</span>
+      <span>&middot;</span>
+      <span>{% if page.author %}{{ page.author }}{% elsif site.author.name %}{{ site.author.name }}{% endif %}</span>
+      <span>&middot;</span>
+      <span>{{ mins }} menit baca</span>
     </div>
   </header>
 
   {{ content }}
+
+  <div class="post-back-nav">
+    <a class="btn-back" href="{{ '/' | relative_url }}">&larr; Semua Catatan</a>
+    <a class="btn-back" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Kembali ke Atas &uarr;</a>
+  </div>
 </article>
