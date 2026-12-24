@@ -1,19 +1,19 @@
 ---
 layout: default
-title: "Beranda"
+title: "Home"
 ---
 <section class="hero-wrap">
   <div class="hero-photo-box">
     <div class="hero-photo-bg"></div>
-    <img class="hero-photo-img" src="{{ '/assets/profile.png' | relative_url }}" alt="Foto profil {{ site.author.name }}" />
+    <img class="hero-photo-img" src="{{ '/assets/profile.png' | relative_url }}" alt="Profile photo of {{ site.author.name }}" />
   </div>
   <div class="hero-info">
     <h1>{{ site.title }}</h1>
     <p class="hero-role">{{ site.description }}</p>
     <div class="hero-details">
-      <p>Penulis: {{ site.author.name }}</p>
-      <p>Fokus: Kecerdasan Buatan, Pemrograman &amp; Otomasi</p>
-      <p>Format: Catatan ringkas, diagram alur &amp; studi kasus</p>
+      <p>Author: {{ site.author.name }}</p>
+      <p>Focus: Artificial Intelligence, Programming &amp; Automation</p>
+      <p>Format: Concise notes, flow diagrams &amp; case studies</p>
       <p>GitHub: <a href="https://github.com/ikhwan-arief" target="_blank" rel="noopener" style="color: inherit;">github.com/ikhwan-arief</a></p>
     </div>
   </div>
@@ -21,11 +21,11 @@ title: "Beranda"
 
 <section class="bio-banner" id="about">
   <div class="bio-inner">
-    <h2>Tentang Marginalia</h2>
+    <h2>About Marginalia</h2>
     <p>
-      Marginalia adalah ruang catatan terbuka yang merangkum konsep teknologi, cara kerja alat bantu AI, pemrograman, dan otomasi tugas sehari-hari dengan bahasa yang jernih dan mudah diikuti siapa saja. Setiap tulisan dirancang ringkas, disertai diagram alur berlatar bersih serta contoh penerapan nyata.
+      Marginalia is an open notebook summarizing technology concepts, how AI tools work, programming, and everyday workflow automation in clear, accessible language. Each note is concise, accompanied by clean flow diagrams and practical real-world examples.
     </p>
-    <a class="btn-outline-white" href="#notes">Jelajahi Catatan</a>
+    <a class="btn-outline-white" href="#notes">Explore Notes</a>
   </div>
 </section>
 
@@ -36,21 +36,21 @@ title: "Beranda"
     <svg class="latest-arc" width="24" height="14" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M2 12C2 6.477 6.477 2 12 2C17.523 2 22 6.477 22 12" stroke="#0d2a5c" stroke-width="3.2" stroke-linecap="round"/>
     </svg>
-    <h2>Catatan Terbaru</h2>
+    <h2>Latest Note</h2>
     <p class="latest-post-title">{{ latest_post.title }}</p>
     {% if latest_post.description %}
     <p class="latest-post-desc">{{ latest_post.description }}</p>
     {% endif %}
     <div class="btn-row">
-      <a class="btn-outline-navy" href="{{ latest_post.url | relative_url }}">Baca Artikel</a>
-      <a class="btn-solid-navy" href="#notes">Lihat Semua</a>
+      <a class="btn-outline-navy" href="{{ latest_post.url | relative_url }}">Read Article</a>
+      <a class="btn-solid-navy" href="#notes">View All</a>
     </div>
   </div>
 </section>
 {% endif %}
 
 <section class="blog-grid-section" id="notes">
-  <h2 class="blog-grid-heading">Dari Catatan</h2>
+  <h2 class="blog-grid-heading">From the Notes</h2>
   <div class="cards-grid">
     {% for post in site.posts %}
     <a class="note-card" href="{{ post.url | relative_url }}">
@@ -74,12 +74,12 @@ title: "Beranda"
     <h3>{{ site.title }}</h3>
     <p>{{ site.author.name }}</p>
     <p>{{ site.description }}</p>
-    <p>Seluruh catatan dipublikasikan secara terbuka melalui GitHub Pages.</p>
+    <p>All notes are openly published via GitHub Pages.</p>
   </div>
   <div class="footer-links-col">
-    <h3>Tautan</h3>
-    <a href="https://github.com/ikhwan-arief" target="_blank" rel="noopener">Profil GitHub (ikhwan-arief) &rarr;</a>
-    <a href="{{ '/feed.xml' | relative_url }}">Langganan RSS Feed &rarr;</a>
-    <a href="https://github.com/ikhwan-arief/notes/issues" target="_blank" rel="noopener">Diskusi &amp; Masukan (GitHub Issues) &rarr;</a>
+    <h3>Links</h3>
+    <a href="https://github.com/ikhwan-arief" target="_blank" rel="noopener">GitHub Profile (ikhwan-arief) &rarr;</a>
+    <a href="{{ '/feed.xml' | relative_url }}">Subscribe to RSS Feed &rarr;</a>
+    <a href="https://github.com/ikhwan-arief/notes/issues" target="_blank" rel="noopener">Discussion &amp; Feedback (GitHub Issues) &rarr;</a>
   </div>
 </section>

@@ -23,10 +23,10 @@ layout: default
 
     <div class="post-share-bar">
       <div class="share-icons">
-        <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener" title="Bagikan ke Facebook">Facebook</a>
-        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener" title="Bagikan ke LinkedIn">LinkedIn</a>
-        <a class="share-btn" href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}" target="_blank" rel="noopener" title="Bagikan ke X">X</a>
-        <button class="share-btn" type="button" id="copyLinkBtn" onclick="navigator.clipboard.writeText(window.location.href).then(()=>{this.textContent='Tersalin ✓';setTimeout(()=>{this.textContent='Salin Tautan'},1800)})">Salin Tautan</button>
+        <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener" title="Share on Facebook">Facebook</a>
+        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener" title="Share on LinkedIn">LinkedIn</a>
+        <a class="share-btn" href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}" target="_blank" rel="noopener" title="Share on X">X</a>
+        <button class="share-btn" type="button" id="copyLinkBtn" onclick="navigator.clipboard.writeText(window.location.href).then(()=>{this.textContent='Copied ✓';setTimeout(()=>{this.textContent='Copy Link'},1800)})">Copy Link</button>
       </div>
       {% if page.tags and page.tags.size > 0 %}
       <div class="share-tags">{{ page.tags | join: " · " }}</div>
