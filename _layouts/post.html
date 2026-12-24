@@ -5,29 +5,18 @@ layout: default
 {% assign mins = words | divided_by: 180 %}
 {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
 
-<article class="paper">
+<article class="note">
   <header>
-    {% if page.tags and page.tags.size > 0 %}
-    <div class="tag-list">
-      {% for tag in page.tags %}
-      <span class="tag">{{ tag }}</span>
-      {% endfor %}
-    </div>
-    {% endif %}
     <h1>{{ page.title }}</h1>
     <div class="post-meta">
-      <span>{{ page.date | date: "%d %B %Y" }}</span>
-      <span>&middot;</span>
-      <span>{% if page.author %}{{ page.author }}{% elsif site.author.name %}{{ site.author.name }}{% endif %}</span>
-      <span>&middot;</span>
-      <span>{{ mins }} menit baca</span>
+      {{ page.date | date: "%d %B %Y" }} &middot; {{ mins }} menit baca{% if page.tags and page.tags.size > 0 %} &middot; {{ page.tags | join: ", " }}{% endif %}
     </div>
   </header>
 
   {{ content }}
 
   <div class="post-back-nav">
-    <a class="btn-back" href="{{ '/' | relative_url }}">&larr; Semua Catatan</a>
-    <a class="btn-back" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Kembali ke Atas &uarr;</a>
+    <a href="{{ '/' | relative_url }}">&larr; Kembali ke daftar catatan</a>
+    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Ke atas &uarr;</a>
   </div>
 </article>

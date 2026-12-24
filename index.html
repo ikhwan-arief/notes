@@ -2,41 +2,39 @@
 layout: default
 title: "Beranda"
 ---
-<section class="hero-card">
-  <span class="hero-eyebrow">Digital Garden &amp; Field Notes</span>
-  <h1>{{ site.title }}</h1>
-  <p>
-    Kumpulan catatan ringkas, panduan praktis, dan eksplorasi seputar kecerdasan buatan (AI), pemrograman, otomasi, serta alur kerja sehari-hari.
-  </p>
+<section class="intro-grid">
+  <div class="intro-main">
+    <h1>{{ site.title }}</h1>
+    <p>
+      Catatan ringkas seputar kecerdasan buatan, pemrograman, otomasi, dan alur kerja sehari-hari. Ditulis sederhana agar mudah diikuti siapa saja.
+    </p>
+  </div>
+  <aside class="intro-aside">
+    <strong>{{ site.author.name }}</strong>
+    <div>{{ site.description }}</div>
+  </aside>
 </section>
 
 <section>
-  <h2 class="section-heading">Tulisan Terbaru ({{ site.posts | size }})</h2>
+  <p class="section-label">Daftar Catatan ({{ site.posts | size }})</p>
   <ul class="post-list">
     {% for post in site.posts %}
     {% assign words = post.content | number_of_words %}
     {% assign mins = words | divided_by: 180 %}
     {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
-    <li class="post-card">
-      <div class="post-card-meta">
-        <span>{{ post.date | date: "%d %B %Y" }}</span>
-        <span>&middot;</span>
-        <span>{{ mins }} menit baca</span>
+    <li class="post-item">
+      <div class="post-item-meta">
+        {{ post.date | date: "%d %B %Y" }} &middot; {{ mins }} menit baca
       </div>
-      <h3 class="post-card-title">
+      <h2 class="post-item-title">
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </h3>
+      </h2>
       {% if post.description %}
-      <p class="post-card-desc">{{ post.description }}</p>
+      <p class="post-item-desc">{{ post.description }}</p>
       {% endif %}
-      <div class="post-card-footer">
-        <div class="tag-list" style="margin-bottom: 0;">
-          {% for tag in post.tags %}
-          <span class="tag">{{ tag }}</span>
-          {% endfor %}
-        </div>
-        <a class="read-more" href="{{ post.url | relative_url }}">Baca selengkapnya &rarr;</a>
-      </div>
+      {% if post.tags and post.tags.size > 0 %}
+      <div class="post-item-tags">{{ post.tags | join: " · " }}</div>
+      {% endif %}
     </li>
     {% endfor %}
   </ul>
