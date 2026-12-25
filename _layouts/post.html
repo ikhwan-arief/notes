@@ -7,7 +7,7 @@ layout: default
 
 <div class="post-page-container">
   <div class="post-topbar">
-    <a href="{{ '/' | relative_url }}">&larr; All Posts</a>
+    <span><a href="{{ '/' | relative_url }}">&larr; Home</a> &middot; <a href="{{ '/archive/' | relative_url }}">All Notes ({{ site.posts.size }})</a></span>
     <span>{{ page.tags | join: " · " }}</span>
   </div>
 
@@ -39,7 +39,7 @@ layout: default
   <section class="recent-posts-wrap">
     <div class="recent-posts-header">
       <h2>Recent Posts</h2>
-      <a href="{{ '/#notes' | relative_url }}">See All</a>
+      <a href="{{ '/archive/' | relative_url }}">View Full Archive &rarr;</a>
     </div>
     <div class="cards-grid">
       {% for post in site.posts limit:3 %}
