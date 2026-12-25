@@ -15,7 +15,7 @@ Pengelola jurnal ilmiah membutuhkan Google Analytics 4 (GA4) untuk mengetahui da
 
 Masalahnya, angka kunjungan yang tampil di halaman depan GA4 sering kali tidak mencerminkan pembaca manusia yang sesungguhnya. Lonjakan trafik yang tiba-tiba naik ribuan sesi dalam semalam bisa saja berasal dari skrip perayap otomatis (*bot scraper*) yang memanen halaman jurnal. Di sisi lain, aktivitas rutin tim redaksi, editor, dan pengulas yang setiap hari membuka halaman login OJS juga ikut tercatat sebagai kunjungan pembaca apabila tidak dipisahkan sejak awal.
 
-Artikel pertama ini membahas cara memeriksa keaslian lonjakan trafik di GA4 serta langkah manual untuk membersihkan konfigurasi dasarnya tanpa perlu menyentuh kode server. Untuk langkah lanjutan mengenai pemasangan pelacak penyedia jaringan (ASN/ISP), pemblokiran bot otomatis, dan pencatatan unduhan PDF OJS, pembahasannya dilanjutkan pada artikel kedua, *Melacak Sumber Jaringan dan PDF OJS via Tag Manager*.
+Artikel pertama ini membahas cara memeriksa keaslian lonjakan trafik di GA4 serta langkah manual untuk membersihkan konfigurasi dasarnya tanpa perlu menyentuh kode server. Untuk langkah lanjutan mengenai pemasangan pelacak penyedia jaringan (ASN/ISP), pemblokiran bot otomatis, dan pencatatan unduhan PDF OJS, pembahasannya dilanjutkan pada artikel kedua, [*Melacak Sumber Jaringan dan PDF OJS via Tag Manager (Bagian 2 dari 2)*]({{ '/2026/12/25/melacak-sumber-jaringan-dan-pdf-ojs-via-tag-manager/' | relative_url }}).
 
 ## Mengenali pola bot dan trafik internal di GA4
 
@@ -113,4 +113,4 @@ Dengan kombinasi empat langkah di atas, riwayat data ke depan menjadi lebih panj
 
 ---
 
-Pengaturan dasar di sisi GA4 sudah cukup untuk membersihkan kontaminasi internal, tetapi belum cukup untuk memblokir *bot scraper* yang mengeksekusi JavaScript, belum merekam nama penyedia jaringan (ASN/ISP), serta belum menangkap klik pembaca pada tombol PDF OJS. Langkah teknis pemasangannya menggunakan Google Tag Manager dan plugin bawaan OJS dibahas lengkap pada bagian kedua: *Melacak Sumber Jaringan dan PDF OJS via Tag Manager*.
+Pengaturan dasar di sisi GA4 sudah cukup untuk membersihkan kontaminasi internal, tetapi belum cukup untuk memblokir *bot scraper* yang mengeksekusi JavaScript, belum merekam nama penyedia jaringan (ASN/ISP), serta belum menangkap klik pembaca pada tombol PDF OJS. Langkah teknis pemasangannya menggunakan Google Tag Manager dan plugin bawaan OJS dibahas lengkap pada bagian kedua: [*Melacak Sumber Jaringan dan PDF OJS via Tag Manager (Bagian 2 dari 2)*]({{ '/2026/12/25/melacak-sumber-jaringan-dan-pdf-ojs-via-tag-manager/' | relative_url }}).
