@@ -80,7 +80,7 @@ permalink: /archive/
                 <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b" }}</time>
                 <div class="archive-entry-main">
                   <span>
-                    <a class="archive-title-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.alt_lang_url %}<span class="lang-mini-badge">EN / ID</span>{% endif %}
+                    <a class="archive-title-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.alt_lang_url %}<span class="lang-mini-badge">{% if post.lang == 'id' %}ID / EN{% else %}EN / ID{% endif %}</span>{% endif %}
                   </span>
                   {% if post.tags and post.tags.size > 0 %}
                   <span class="archive-row-tags">

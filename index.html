@@ -66,7 +66,7 @@ title: "Home"
         {% if post.description %}
         <p class="note-card-excerpt">{{ post.description | truncate: 110 }}</p>
         {% endif %}
-        <div class="note-card-meta">{{ post.date | date: "%d %b %Y" }}{% if post.alt_lang_url %}<span class="lang-mini-badge">EN / ID</span>{% endif %}</div>
+        <div class="note-card-meta">{{ post.date | date: "%d %b %Y" }}{% if post.alt_lang_url %}<span class="lang-mini-badge">{% if post.lang == 'id' %}ID / EN{% else %}EN / ID{% endif %}</span>{% endif %}</div>
       </div>
     </a>
     {% endfor %}

@@ -8,7 +8,6 @@ lang_label: "Bahasa Indonesia"
 alt_lang: en
 alt_lang_label: "English"
 alt_lang_url: "/2026/12/27/why-doaj-does-not-accept-index-copernicus-and-non-standard-indexers/"
-hide_from_listing: true
 tags:
   - DOAJ
   - Jurnal Ilmiah

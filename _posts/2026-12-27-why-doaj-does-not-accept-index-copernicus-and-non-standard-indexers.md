@@ -8,6 +8,7 @@ lang_label: "English"
 alt_lang: id
 alt_lang_label: "Bahasa Indonesia"
 alt_lang_url: "/2026/12/27/mengapa-index-copernicus-dan-pengindeks-tidak-standar-ditolak-doaj/"
+hide_from_listing: true
 tags:
   - DOAJ
   - Scholarly Publishing
