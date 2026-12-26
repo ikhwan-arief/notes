@@ -4,10 +4,11 @@ title: "Notes Archive"
 description: "Complete chronological title index of all notes and guides published on Marginalia."
 permalink: /archive/
 ---
+{% assign visible_posts = site.posts | where_exp: "p", "p.hide_from_listing != true" %}
 <div class="archive-page-container">
   <div class="archive-topbar">
     <a href="{{ '/' | relative_url }}">&larr; Back to Home</a>
-    <span class="archive-count-badge" id="archiveCountBadge">{{ site.posts.size }} {% if site.posts.size == 1 %}note{% else %}notes{% endif %}</span>
+    <span class="archive-count-badge" id="archiveCountBadge">{{ visible_posts.size }} {% if visible_posts.size == 1 %}note{% else %}notes{% endif %}</span>
   </div>
 
   <section class="archive-box" aria-labelledby="archiveHeading">
@@ -16,7 +17,7 @@ permalink: /archive/
       <p>Complete chronological index of all notes and technical guides published on {{ site.title }}.</p>
     </div>
 
-    {% if site.posts.size > 0 %}
+    {% if visible_posts.size > 0 %}
     <div class="archive-controls">
       <div class="archive-search-row">
         <input
@@ -30,25 +31,28 @@ permalink: /archive/
       </div>
       <div class="archive-tags-bar" id="archiveTagsBar" role="group" aria-label="Filter by topic">
         <button type="button" class="archive-tag-btn is-active" data-tag="all">
-          All<span class="archive-tag-count">({{ site.posts.size }})</span>
+          All<span class="archive-tag-count">({{ visible_posts.size }})</span>
         </button>
         {% for tag in site.tags %}
+        {% assign visible_tag_posts = tag[1] | where_exp: "p", "p.hide_from_listing != true" %}
+        {% if visible_tag_posts.size > 0 %}
         <button
           type="button"
           class="archive-tag-btn"
           data-tag="{{ tag[0] | downcase | escape }}"
-          data-count="{{ tag[1].size }}"
+          data-count="{{ visible_tag_posts.size }}"
           data-label="{{ tag[0] | escape }}"
         >
-          {{ tag[0] }}<span class="archive-tag-count">({{ tag[1].size }})</span>
+          {{ tag[0] }}<span class="archive-tag-count">({{ visible_tag_posts.size }})</span>
         </button>
+        {% endif %}
         {% endfor %}
       </div>
     </div>
 
     <div id="archiveGroupsContainer">
       {% assign current_year = "" %}
-      {% for post in site.posts %}
+      {% for post in visible_posts %}
         {% assign post_year = post.date | date: "%Y" %}
         {% assign post_tags_pipe = post.tags | join: "|" | downcase %}
         {% assign post_tags_space = post.tags | join: " " %}
@@ -75,7 +79,9 @@ permalink: /archive/
               >
                 <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b" }}</time>
                 <div class="archive-entry-main">
-                  <a class="archive-title-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                  <span>
+                    <a class="archive-title-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.alt_lang_url %}<span class="lang-mini-badge">EN / ID</span>{% endif %}
+                  </span>
                   {% if post.tags and post.tags.size > 0 %}
                   <span class="archive-row-tags">
                     {% for t in post.tags limit:2 %}

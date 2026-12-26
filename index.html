@@ -29,7 +29,8 @@ title: "Home"
   </div>
 </section>
 
-{% assign latest_post = site.posts.first %}
+{% assign visible_posts = site.posts | where_exp: "p", "p.hide_from_listing != true" %}
+{% assign latest_post = visible_posts.first %}
 {% if latest_post %}
 <section class="latest-block">
   <div class="latest-inner">
@@ -43,6 +44,9 @@ title: "Home"
     {% endif %}
     <div class="btn-row">
       <a class="btn-outline-navy" href="{{ latest_post.url | relative_url }}">Read Article</a>
+      {% if latest_post.alt_lang_url %}
+      <a class="btn-outline-navy" href="{{ latest_post.alt_lang_url | relative_url }}">{{ latest_post.alt_lang_label | default: "Alternate Language" }}</a>
+      {% endif %}
       <a class="btn-solid-navy" href="{{ '/archive/' | relative_url }}">View Archive</a>
     </div>
   </div>
@@ -52,7 +56,7 @@ title: "Home"
 <section class="blog-grid-section" id="notes">
   <h2 class="blog-grid-heading">From the Notes</h2>
   <div class="cards-grid">
-    {% for post in site.posts limit:6 %}
+    {% for post in visible_posts limit:6 %}
     <a class="note-card" href="{{ post.url | relative_url }}">
       <div class="note-card-thumb">
         <span>{% if post.tags.first %}{{ post.tags.first }}{% else %}Notes{% endif %}</span>
@@ -62,13 +66,13 @@ title: "Home"
         {% if post.description %}
         <p class="note-card-excerpt">{{ post.description | truncate: 110 }}</p>
         {% endif %}
-        <div class="note-card-meta">{{ post.date | date: "%d %b %Y" }}</div>
+        <div class="note-card-meta">{{ post.date | date: "%d %b %Y" }}{% if post.alt_lang_url %}<span class="lang-mini-badge">EN / ID</span>{% endif %}</div>
       </div>
     </a>
     {% endfor %}
   </div>
   <div class="blog-grid-footer">
-    <a class="btn-outline-navy" href="{{ '/archive/' | relative_url }}">Browse Full Notes Archive ({{ site.posts.size }}) &rarr;</a>
+    <a class="btn-outline-navy" href="{{ '/archive/' | relative_url }}">Browse Full Notes Archive ({{ visible_posts.size }}) &rarr;</a>
   </div>
 </section>
 
@@ -81,7 +85,7 @@ title: "Home"
   </div>
   <div class="footer-links-col">
     <h3>Links</h3>
-    <a href="{{ '/archive/' | relative_url }}">Notes Archive ({{ site.posts.size }} notes) &rarr;</a>
+    <a href="{{ '/archive/' | relative_url }}">Notes Archive ({{ visible_posts.size }} notes) &rarr;</a>
     <a href="https://github.com/ikhwan-arief" target="_blank" rel="noopener">GitHub Profile (ikhwan-arief) &rarr;</a>
     <a href="{{ '/feed.xml' | relative_url }}">Subscribe to RSS Feed &rarr;</a>
     <a href="https://github.com/ikhwan-arief/notes/issues" target="_blank" rel="noopener">Discussion &amp; Feedback (GitHub Issues) &rarr;</a>

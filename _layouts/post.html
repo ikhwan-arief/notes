@@ -4,10 +4,11 @@ layout: default
 {% assign words = content | number_of_words %}
 {% assign mins = words | divided_by: 180 %}
 {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+{% assign visible_posts = site.posts | where_exp: "p", "p.hide_from_listing != true" %}
 
 <div class="post-page-container">
   <div class="post-topbar">
-    <span><a href="{{ '/' | relative_url }}">&larr; Home</a> &middot; <a href="{{ '/archive/' | relative_url }}">All Notes ({{ site.posts.size }})</a></span>
+    <span><a href="{{ '/' | relative_url }}">&larr; Home</a> &middot; <a href="{{ '/archive/' | relative_url }}">All Notes ({{ visible_posts.size }})</a></span>
     <span>{{ page.tags | join: " · " }}</span>
   </div>
 
@@ -16,6 +17,14 @@ layout: default
       <img class="author-avatar" src="{{ '/assets/profile.png' | relative_url }}" alt="{{ site.author.name }}" style="object-fit: cover;" />
       <span>{% if page.author %}{{ page.author }}{% elsif site.author.name %}{{ site.author.name }}{% endif %} &middot; {{ page.date | date: "%d %b %Y" }} &middot; {{ mins }} min read</span>
     </div>
+
+    {% if page.alt_lang_url %}
+    <nav class="post-lang-bar" aria-label="Language selector">
+      <span class="post-lang-label">{% if page.lang == 'id' %}Bahasa:{% else %}Language:{% endif %}</span>
+      <span class="post-lang-pill is-active" aria-current="page">{{ page.lang_label | default: "English" }}</span>
+      <a class="post-lang-pill" href="{{ page.alt_lang_url | relative_url }}">{{ page.alt_lang_label | default: "Bahasa Indonesia" }}</a>
+    </nav>
+    {% endif %}
 
     <h1>{{ page.title }}</h1>
 
@@ -42,7 +51,7 @@ layout: default
       <a href="{{ '/archive/' | relative_url }}">View Full Archive &rarr;</a>
     </div>
     <div class="cards-grid">
-      {% for post in site.posts limit:3 %}
+      {% for post in visible_posts limit:3 %}
       <a class="note-card" href="{{ post.url | relative_url }}">
         <div class="note-card-thumb">
           <span>{% if post.tags.first %}{{ post.tags.first }}{% else %}Notes{% endif %}</span>
@@ -52,7 +61,7 @@ layout: default
           {% if post.description %}
           <p class="note-card-excerpt">{{ post.description | truncate: 95 }}</p>
           {% endif %}
-          <div class="note-card-meta">{{ post.date | date: "%d %b %Y" }}</div>
+          <div class="note-card-meta">{{ post.date | date: "%d %b %Y" }}{% if post.alt_lang_url %}<span class="lang-mini-badge">EN / ID</span>{% endif %}</div>
         </div>
       </a>
       {% endfor %}
