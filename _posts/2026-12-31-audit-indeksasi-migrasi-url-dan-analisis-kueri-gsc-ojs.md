@@ -2,7 +2,7 @@
 layout: post
 title: "Audit Indeksasi Massal, Migrasi URL Aman, dan Analisis Kueri GSC untuk Meningkatkan Visibilitas Jurnal OJS"
 description: "Panduan lanjutan bagi pengelola jurnal OJS untuk membedah status Not Indexed di Google Search Console, menangani migrasi domain dan clean URL tanpa kehilangan sitasi Google Scholar, serta membaca data kueri pencarian untuk strategi editorial."
-date: 2026-12-31 08:45:00 +0700
+date: 2026-12-31 08:30:00 +0700
 lang: id
 image: /assets/images/audit-gsc-ojs-lanjutan/01_gsc_performance_overview.png
 tags:
