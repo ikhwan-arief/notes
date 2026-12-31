@@ -33,4 +33,8 @@ Repositori ini adalah blog catatan publik **Marginalia** (*Notes on AI, Code & E
      - Topik2
    ---
    ```
-3. Commit dan `git push origin main` agar GitHub Pages otomatis membangun dan menerbitkan halaman terbaru.
+3. **Aturan Wajib Waktu Publikasi (`date`)**:
+   - **Dilarang menulis `date` di masa depan** (meski hanya selisih beberapa menit dari waktu lokal saat *push*). Secara bawaan, Jekyll di GitHub Pages menggunakan `future: false` dan akan **melewati (tidak menerbitkan) artikel** jika nilai `date` lebih besar daripada waktu *build* server.
+   - Selalu gunakan waktu lokal saat ini atau **mundurkan 5–10 menit** dari waktu lokal `+0700` saat menyusun/memperbarui naskah (contoh: jika waktu lokal `08:40 +0700`, tulis `08:30:00 +0700`).
+   - Pastikan tanggal pada nama berkas (`YYYY-MM-DD-...`) konsisten dengan tanggal pada kolom `date`.
+4. Commit dan `git push origin main` agar GitHub Pages otomatis membangun dan menerbitkan halaman terbaru, lalu pastikan URL artikel mengembalikan `HTTP 200` (bukan `404`).
