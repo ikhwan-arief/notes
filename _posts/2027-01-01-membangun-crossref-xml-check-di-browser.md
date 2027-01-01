@@ -68,13 +68,3 @@ Agar berkas tidak tertahan di antrean deposit, validator menjalankan serangkaian
 Lolos deposit saja belum tentu membuat metadata artikel mudah ditemukan oleh pengindeks. Karena itu, setiap artikel dalam berkas turut dinilai berdasarkan delapan dimensi yang dipantau pada Crossref Participation Report: ketersediaan abstrak JATS, ORCID penulis, URL lisensi (`AccessIndicators`), daftar pustaka (`<citation_list>`), afiliasi, ROR ID, URL PDF untuk Similarity Check, dan data pendanaan (`FundRef`).
 
 Untuk kesalahan teknis yang aman diperbaiki mesin, tersedia tab **Auto-Fix & Export**. Fitur ini dapat menghapus BOM dan karakter kontrol ilegal, mengubah entitas HTML yang umum menjadi karakter UTF-8 (tanpa menyentuh isi blok `CDATA`), merapikan spasi liar di dalam tag pengenal, menyuntikkan atau membersihkan `xsi:schemaLocation` dari `&nbsp;`, serta memperbarui `<timestamp>` ke waktu UTC saat ini. Perubahan ditampilkan dalam bentuk *diff* baris demi baris sebelum diunduh sebagai XML bersih maupun laporan audit (Markdown, CSV, atau JSON).
-
-## Cara menjalankan versi tunggal dan integrasinya
-
-Aplikasi ini dibangun dalam dua tahap agar mudah dirawat. Versi tunggalnya dapat dijalankan langsung dari folder proyek menggunakan server statis sederhana tanpa instalasi paket runtime:
-
-```bash
-python3 -m http.server 8765
-```
-
-Setelah diuji di desktop maupun layar ponsel serta diverifikasi kesesuaian aturan XSD-nya terhadap `xmllint`, seluruh aset dan berkas skema diekspor ke direktori `docs/crossref-xml-check/` di repositori `Journals_ToolKit` menggunakan skrip ekspor otomatis. Dengan begitu, halaman portal dan bilah navigasi seluruh aplikasi di [Journals Toolkit](https://ikhwan-arief.github.io/Journals_ToolKit/) tetap seragam dan dapat langsung diakses secara publik melalui GitHub Pages.
